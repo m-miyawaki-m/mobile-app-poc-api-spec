@@ -1,0 +1,168 @@
+openapi: 3.0.3
+info:
+  title: mobile-app-poc API
+  version: 0.1.0
+  description: |
+    モバイルアプリPoC用のAPI契約（SSOT）。
+    データ定義はすべて schemas/, responses/, parameters/, examples/ 配下のJSONに外出ししている。
+
+servers:
+  - url: http://localhost:4010
+    description: Prism モックサーバー（開発用）
+  - url: http://localhost:8080
+    description: Spring Boot バックエンド（開発用）
+
+security:
+  - bearerAuth: []
+
+paths:
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: ログインしJWTを発行
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/LoginRequest.json'
+      responses:
+        '200':
+          description: 認証成功
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/LoginResponse.json'
+              examples:
+                success:
+                  externalValue: './examples/login-success.json'
+        '400':
+          $ref: './responses/BadRequest.json'
+        '401':
+          $ref: './responses/Unauthorized.json'
+        '500':
+          $ref: './responses/InternalServerError.json'
+
+  /items:
+    get:
+      operationId: listItems
+      tags: [items]
+      summary: アイテム一覧取得
+      responses:
+        '200':
+          description: 一覧取得成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: './schemas/Item.json'
+              examples:
+                list:
+                  externalValue: './examples/items-list.json'
+                empty:
+                  externalValue: './examples/items-empty.json'
+        '401':
+          $ref: './responses/Unauthorized.json'
+        '500':
+          $ref: './responses/InternalServerError.json'
+    post:
+      operationId: createItem
+      tags: [items]
+      summary: アイテム新規作成
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/NewItem.json'
+      responses:
+        '201':
+          description: 作成成功
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/Item.json'
+              examples:
+                created:
+                  externalValue: './examples/item-created.json'
+        '400':
+          $ref: './responses/BadRequest.json'
+        '401':
+          $ref: './responses/Unauthorized.json'
+        '500':
+          $ref: './responses/InternalServerError.json'
+
+  /items/{id}:
+    parameters:
+      - $ref: './parameters/ItemIdPath.json'
+    get:
+      operationId: getItem
+      tags: [items]
+      summary: アイテム単体取得
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/Item.json'
+              examples:
+                single:
+                  externalValue: './examples/item-single.json'
+        '401':
+          $ref: './responses/Unauthorized.json'
+        '404':
+          $ref: './responses/NotFound.json'
+        '500':
+          $ref: './responses/InternalServerError.json'
+    put:
+      operationId: updateItem
+      tags: [items]
+      summary: アイテム更新（全置換）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/UpdateItem.json'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/Item.json'
+              examples:
+                updated:
+                  externalValue: './examples/item-single.json'
+        '400':
+          $ref: './responses/BadRequest.json'
+        '401':
+          $ref: './responses/Unauthorized.json'
+        '404':
+          $ref: './responses/NotFound.json'
+        '500':
+          $ref: './responses/InternalServerError.json'
+    delete:
+      operationId: deleteItem
+      tags: [items]
+      summary: アイテム削除
+      responses:
+        '204':
+          description: 削除成功（ボディなし）
+        '401':
+          $ref: './responses/Unauthorized.json'
+        '404':
+          $ref: './responses/NotFound.json'
+        '500':
+          $ref: './responses/InternalServerError.json'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

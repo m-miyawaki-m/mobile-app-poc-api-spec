@@ -1,0 +1,15 @@
+{
+  "description": "サーバー内部エラー",
+  "content": {
+    "application/json": {
+      "schema": {
+        "$ref": "../schemas/Error.json"
+      },
+      "examples": {
+        "internal": {
+          "externalValue": "../examples/errors/internal-500.json"
+        }
+      }
+    }
+  }
+}

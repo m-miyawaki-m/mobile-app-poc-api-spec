@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "required": ["token", "expiresIn"],
+  "properties": {
+    "token": {
+      "type": "string",
+      "description": "JWT access token"
+    },
+    "expiresIn": {
+      "type": "integer",
+      "description": "有効期限（秒）"
+    }
+  }
+}

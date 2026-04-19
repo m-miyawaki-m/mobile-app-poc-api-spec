@@ -1,0 +1,15 @@
+{
+  "description": "リクエスト内容が不正（バリデーションエラー等）",
+  "content": {
+    "application/json": {
+      "schema": {
+        "$ref": "../schemas/Error.json"
+      },
+      "examples": {
+        "validation": {
+          "externalValue": "../examples/errors/validation-400.json"
+        }
+      }
+    }
+  }
+}

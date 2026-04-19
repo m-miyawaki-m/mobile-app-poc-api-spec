@@ -1,0 +1,15 @@
+{
+  "description": "認証が必要、または認証情報が不正",
+  "content": {
+    "application/json": {
+      "schema": {
+        "$ref": "../schemas/Error.json"
+      },
+      "examples": {
+        "unauthorized": {
+          "externalValue": "../examples/errors/unauthorized-401.json"
+        }
+      }
+    }
+  }
+}

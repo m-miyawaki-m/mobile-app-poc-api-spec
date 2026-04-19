@@ -1,0 +1,15 @@
+{
+  "description": "指定リソースが存在しない",
+  "content": {
+    "application/json": {
+      "schema": {
+        "$ref": "../schemas/Error.json"
+      },
+      "examples": {
+        "notFound": {
+          "externalValue": "../examples/errors/not-found-404.json"
+        }
+      }
+    }
+  }
+}

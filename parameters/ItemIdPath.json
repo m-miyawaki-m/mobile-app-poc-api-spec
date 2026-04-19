@@ -1,0 +1,10 @@
+{
+  "name": "id",
+  "in": "path",
+  "required": true,
+  "description": "アイテムID（UUID）",
+  "schema": {
+    "type": "string",
+    "format": "uuid"
+  }
+}

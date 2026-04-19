@@ -1,0 +1,15 @@
+{
+  "name": "mobile-app-poc-api-spec",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenAPI 3.0.3 API contract (SSOT) for mobile-app-poc",
+  "scripts": {
+    "lint": "spectral lint openapi.yaml"
+  },
+  "devDependencies": {
+    "@stoplight/spectral-cli": "^6.11.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
